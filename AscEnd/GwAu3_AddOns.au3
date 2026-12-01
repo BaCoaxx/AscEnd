@@ -370,10 +370,10 @@ Func _UAI_Fight($a_f_x, $a_f_y, $a_f_AggroRange = 1320, $a_f_MaxDistanceToXY = 3
     $g_b_CacheWeaponSet = $a_b_SwitchWeaponSets
     $g_i_TargetMode = $a_i_CallTargetMode
     $g_v_AvoidPlayerNumbers = -1
-    
+
     Local $l_i_MyOldMap = Map_GetMapID(), $l_i_MapLoadingOld = Map_GetInstanceInfo("Type")
     Local $l_v_PriorityTargets = 0
-    
+
     If IsArray($a_v_PlayerNumber) Then
         Local $l_a_Prio[UBound($a_v_PlayerNumber)]
         Local $l_a_Avoid[UBound($a_v_PlayerNumber)]
@@ -400,15 +400,15 @@ Func _UAI_Fight($a_f_x, $a_f_y, $a_f_AggroRange = 1320, $a_f_MaxDistanceToXY = 3
     ElseIf $a_v_PlayerNumber < 0 Then
         $g_v_AvoidPlayerNumbers = Abs($a_v_PlayerNumber)
     EndIf
-    
+
     Local $l_b_HasPriority = IsArray($l_v_PriorityTargets) Or $l_v_PriorityTargets <> 0
-    
+
     If $l_b_HasPriority Then
         UAI_UpdateAgentCache($a_f_AggroRange)
         $g_i_ForceTarget = UAI_FindAgentByPlayerNumber($l_v_PriorityTargets, -2, $a_f_AggroRange, "UAI_Filter_IsLivingEnemy")
         If $g_i_ForceTarget = 0 And $a_b_KillOnly Then Return True
     EndIf
-    
+
     If $g_b_CacheWeaponSet Then UAI_DetermineWeaponSets()
 
     Do
@@ -1009,7 +1009,7 @@ EndFunc   ;==>NecroKill
 
 Global $CharrFilter[12] = [1450, 1451, 1453, 1638, 1640, 1643, 1648, 1652, 1654, 1656, 1658, 1662]
 
-Global $BanditFilter[10] = [1420, 1421, 1422, 1423, 8642, 8643, 8657, 8658, 8675, 8676]
+Global $BanditFilter[10] = [1420, 1421, 1422, 1423, 9086, 9087, 9101, 9102, 9119, 9120]
 
 Global $SpiderAloeFilter[5] = [1401, 1403, 1426, 1428, 1429]
 
@@ -1099,7 +1099,7 @@ Func BanditFilter($aAgentPtr)
     If Agent_GetAgentInfo($aAgentPtr, 'IsDead') > 0 Then Return False
 
     Local $ModelID = Agent_GetAgentInfo($aAgentPtr, 'PlayerNumber')
-    Local $BanditModelIDs[10] = [1420, 1421, 1422, 1423, 8642, 8643, 8657, 8658, 8675, 8676] ; Array of bandit model IDs
+    Local $BanditModelIDs[10] = [1420, 1421, 1422, 1423, 9086, 9087, 9101, 9102, 9119, 9120] ; Array of bandit model IDs
     Local $IsBandit = False
     For $i = 0 To UBound($BanditModelIDs) - 1
         If $ModelID == $BanditModelIDs[$i] Then
@@ -1146,7 +1146,7 @@ Func NickFilter($aAgentPtr)
     If Agent_GetAgentInfo($aAgentPtr, 'Allegiance') <> 6 Then Return False
     If Agent_GetAgentInfo($aAgentPtr, 'HP') <= 0 Then Return False
     If Agent_GetAgentInfo($aAgentPtr, 'IsDead') > 0 Then Return False
-    If Agent_GetAgentInfo($aAgentPtr, 'PlayerNumber') <> 8478 Then Return False
+    If Agent_GetAgentInfo($aAgentPtr, 'PlayerNumber') <> 8972 Then Return False
 
     Return True
 EndFunc   ;==>NickFilter
@@ -1812,13 +1812,13 @@ Func CanSell($aItem)
         If $IsRareMod Or $IsRareRunePre Or $IsInsignia  Or $IsSpecial Then Return False
         Return $isBlueSell ; Is blue
     EndSwitch
-    
+
     Switch $IsPurple
       Case True
         If $IsRareMod Or $IsRareRunePre Or $IsInsignia  Or $IsSpecial Then Return False
         Return $isPurpleSell ; Is purple
     EndSwitch
-    
+
     Switch $IsGold
       Case True
         If $IsRareMod Or $IsRareRunePre Or $IsInsignia Or $IsSpecial Then Return False
